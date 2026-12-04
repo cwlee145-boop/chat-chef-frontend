@@ -50,6 +50,7 @@ const Chat = ( { ingredientList }) => {
 };
 
   const hadleSubmit = (event) => {
+    console.log ("메시지 보내기")
     event.preventDefault();
     
     const userMessage = {
