@@ -44,7 +44,7 @@ const Chat = ( { ingredientList }) => {
   } catch (error) {
     console.error(error);
   } finally {
-    // try 혹은 error 구문 실행후 실행되는 곳
+    // try 혹은 error 구문 실행후 실행되는 곳!!
     setIsMessageLoading(false);
   }
 };
