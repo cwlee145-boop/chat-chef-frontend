@@ -44,11 +44,20 @@ const Info = ({ sendIngredientLIST }) => {
   const handleNext = () => {
     // console.log("chat페이지로 이동");
     // console.log("ingredientList", ingredientList)
-    sendIngredientLIST(ingredientList);
-    history("/chat");
-  };
 
-  
+    // 유효한 재료 목록
+    const filterDataList = ingredientList.filter((item) => item.value.trim() !== "" )
+
+    if (filterDataList.length) {
+      // 재료 입력값이 1개 이상 있는 경우
+      // 부모 페이지에 데이터 넘기기
+      sendIngredientLIST(filterDataList);
+      history("/chat");
+      return
+    }
+    // 재료 입력값이 없는 경우
+    alert("재료를 최소 1개 이상 입력해주세요")
+  };
 
   // view
   return (
@@ -68,7 +77,7 @@ const Info = ({ sendIngredientLIST }) => {
         {/* <RankAI /> */}
         {/* START:form 영역 */}
         <div className="mt-20 overflow-auto">
-          <form>
+          <form onSubmit={(event) => event.preventDefault()}>
             {/* START:input 영역 */}
             <div>
               {ingredientList.map((item) => (
